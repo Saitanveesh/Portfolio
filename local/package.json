@@ -1,0 +1,1 @@
+{"name":"tanveesh-portfolio","version":"2.0.0","private":true,"scripts":{"start":"node server.js","check":"node --check app.js && node --check server.js"},"engines":{"node":">=18"}}
