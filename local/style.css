@@ -126,3 +126,32 @@
 @media(max-width:900px){.ecu-hero h1.ecu-title{font-size:clamp(118px,26vw,250px)}.channel-page{grid-template-columns:1fr;gap:24px}.channel-motion{max-width:340px}.field-heading{grid-template-columns:1fr;gap:25px}.field-initial{font-size:clamp(100px,26vw,220px)}}
 @media(max-width:620px){.ecu-hero h1.ecu-title{font-size:clamp(105px,29vw,178px);margin-bottom:30px}.ecu-breakdown{grid-template-columns:1fr;gap:5px}.ecu-link{padding:12px 0;gap:12px}.ecu-name{font-size:20px}.ecu-initial{font-size:19px}.ecu-arrow{font-size:19px}.ecu-hero .hero-shell{padding-top:45px;padding-bottom:36px}.ecu-hero .hero-actions{margin-top:24px}.channel-content h1{font-size:clamp(60px,15vw,95px)}.channel-links strong{font-size:22px}.field-heading h1{font-size:clamp(38px,10vw,65px)}}
 @media(prefers-reduced-motion:reduce){.ecu-title a,.ecu-breakdown,.boot-orbit i,.channel-orbit,.channel-node{animation:none!important}.ecu-title a,.ecu-arrow,.header .brand svg{transform:none!important;transition:none!important}}
+
+/* CUE — field links, media-first projects and restrained motion. */
+.home-hero.ecu-hero .cue-background{background:radial-gradient(ellipse at 70% 24%,#292b28 0,transparent 47%),linear-gradient(145deg,#141512,#060706);filter:none;opacity:1}
+.home-hero.ecu-hero:after{background:linear-gradient(0deg,#080908c5,transparent 85%)}
+.ecu-hero h1.ecu-title{font-size:clamp(140px,23vw,355px);margin-bottom:38px}
+.ecu-title a{cursor:pointer;outline-offset:8px}
+.ecu-title a:hover,.ecu-title a:focus-visible{color:#fff;text-shadow:0 0 24px #ffffff25}
+.ecu-link{padding:19px 0;min-height:68px;border-bottom:1px solid #ffffff28;cursor:pointer}
+.ecu-name{font-size:clamp(21px,2.15vw,33px);text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:6px;text-decoration-thickness:1px}
+.ecu-link:hover .ecu-name,.ecu-link:focus-visible .ecu-name{text-decoration-color:white}
+.ecu-arrow{font-size:27px}
+.ecu-gridline{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ffffff09 calc(25% - 1px) 25%);opacity:1;mask-image:linear-gradient(0deg,transparent,#000 70%)}
+.ecu-gridline:after{content:'';position:absolute;left:0;right:0;top:22%;height:1px;background:linear-gradient(90deg,transparent,#ffffff24,transparent);animation:cue-sweep 12s ease-in-out infinite alternate}
+@keyframes cue-sweep{to{transform:translateY(38vh);opacity:.25}}
+.boot-pending .boot-screen,.boot-pending .header .brand svg,.boot-pending .header .brand span{animation-duration:5.5s}
+.boot-orbit i{animation-duration:4.2s}.boot-orbit i+i{animation-duration:6.5s}
+.photo-fallback{width:100%;height:100%;min-height:150px;display:grid;place-items:center;background:linear-gradient(145deg,#252622,#10110f);overflow:hidden}
+.photo-fallback>span{font-size:clamp(52px,10vw,158px);font-weight:400;letter-spacing:-.075em;color:#ffffff12;white-space:nowrap}
+.project-gallery .project-media:has(.photo-fallback){background:#191a17}
+.project-gallery .project-card .media-slot.has-photo img{object-fit:cover;filter:brightness(.88) saturate(.78)}
+.project-gallery .project-card:hover .media-slot.has-photo img{filter:brightness(1.03) saturate(.9)}
+.detail-cover .media-slot:has(.photo-fallback){min-height:clamp(250px,31vw,480px)}
+.detail-cover .media-slot:has(.photo-fallback) .photo-fallback{min-height:inherit}
+.detail-cover .cover-note[hidden],.image-expand[hidden],.next-credit[hidden],.publication-credit[hidden]{display:none!important}
+.next-art .photo-fallback{position:absolute;inset:0}.next-credit{display:block;margin-top:8px;color:#ccc;font-size:13px}.publication-credit{font-size:13px;max-width:100%;line-height:1.4}.publication-image>.media-slot{height:100%}
+.ex-operator-image .media-slot{height:100%}
+.field-gallery .project-card:first-child .gallery-title h3{font-size:clamp(42px,6vw,98px)}
+@media(max-width:620px){.ecu-hero h1.ecu-title{font-size:clamp(90px,27vw,165px)}.ecu-link{min-height:55px;padding:13px 0}.ecu-name{font-size:21px}.ecu-arrow{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.ecu-gridline:after{animation:none}}
