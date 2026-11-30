@@ -15,9 +15,6 @@ if(dialog){dialog.addEventListener('close',()=>{if(focusBack?.isConnected)focusB
 root.addEventListener('click',e=>{const expand=e.target.closest('[data-expand-image]');if(!expand||!dialog?.showModal)return;const fig=expand.closest('figure');const image=select('.media-slot img',fig);if(!image)return;focusBack=expand;const preview=select('img',dialog);preview.src=image.currentSrc||image.src;preview.alt=image.alt;select('p',dialog).textContent=select('figcaption',fig)?.textContent||'';dialog.showModal();select('[data-close-image]',dialog)?.focus();},{signal});
 const hero=select('.home-hero',root),heroImage=hero&&select('.hero-image',hero),cover=select('.detail-cover',root);
 let pointerX=0,pointerY=0;
-if(hero){const links=all('[data-ecu]',hero);function highlight(id){for(const a of links)a.classList.toggle('ecu-active',a.dataset.ecu===id);}
-for(const a of links){a.addEventListener('pointerenter',()=>highlight(a.dataset.ecu),{signal});a.addEventListener('pointerleave',()=>highlight(null),{signal});a.addEventListener('focus',()=>highlight(a.dataset.ecu),{signal});a.addEventListener('blur',()=>highlight(null),{signal});}}
-
 if(hero&&heroImage&&matchMedia('(pointer:fine)').matches&&!reduced()){
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;pointerX=((e.clientX-r.left)/r.width-.5)*20;pointerY=((e.clientY-r.top)/r.height-.5)*16;schedule();},{passive:true,signal});
 hero.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;schedule();},{signal});
@@ -31,7 +28,7 @@ if(!reduced()&&cover){const r=cover.getBoundingClientRect();if(r.bottom>0&&r.top
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(update);}
 window.addEventListener('scroll',schedule,{passive:true,signal});window.addEventListener('resize',schedule,{passive:true,signal});
-if(!reduced()&&typeof IntersectionObserver==='function'){observer=new IntersectionObserver(items=>{for(const item of items){if(item.isIntersecting){item.target.classList.add('polish-visible');observer.unobserve(item.target);}}},{threshold:.08});for(const el of all('.project-card,.next,.spec,.step-detail,.problem-grid,.overview,.field-heading,.channel-content,.skill-item,.publication,.milestones article',root)){el.classList.add('polish-reveal');observer.observe(el);}}
+if(!reduced()&&typeof IntersectionObserver==='function'){observer=new IntersectionObserver(items=>{for(const item of items){if(item.isIntersecting){item.target.classList.add('polish-visible');observer.unobserve(item.target);}}},{threshold:.08});for(const el of all('.project-card,.next,.spec,.step-detail,.problem-grid,.overview',root)){el.classList.add('polish-reveal');observer.observe(el);}}
 schedule();
 return()=>{closed=true;close();abort.abort();observer?.disconnect();if(frame)cancelAnimationFrame(frame);if(bar)bar.style.transform='scaleX(0)';};
 }
