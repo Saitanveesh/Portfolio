@@ -19,7 +19,7 @@ if(ended)return;
 await delay(1100);if(ended)return;
 screen.classList.add('boot-glitch');
 await delay(580);if(ended)return;
-screen.classList.remove('boot-glitch');
+screen.classList.remove('boot-glitch');screen.classList.add('boot-depart');
 const a=mark.getBoundingClientRect(),b=target.getBoundingClientRect(),dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2,scale=b.width/a.width;
 if(!Number.isFinite(scale)||scale<=0){finish();return;}
 curtain.animate([{opacity:1},{opacity:0}],{duration:900,delay:80,easing:'ease-in-out',fill:'forwards'});
