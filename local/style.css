@@ -155,3 +155,5 @@
 .field-gallery .project-card:first-child .gallery-title h3{font-size:clamp(42px,6vw,98px)}
 @media(max-width:620px){.ecu-hero h1.ecu-title{font-size:clamp(90px,27vw,165px)}.ecu-link{min-height:55px;padding:13px 0}.ecu-name{font-size:21px}.ecu-arrow{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.ecu-gridline:after{animation:none}}
+
+.ex-terrain-caption [data-ex-credit],.ex-record-head [data-ex-credit]{max-width:65%;font-size:12px;text-align:right;line-height:1.4}.ex-terrain-caption a,.ex-record-head a{text-decoration:underline}.studio-fallback p{padding:20px;text-align:center}
