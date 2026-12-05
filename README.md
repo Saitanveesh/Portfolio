@@ -1,6 +1,16 @@
 # Sai Tanveesh — Engineering Portfolio
 
+<!-- project-brief -->
+**Engineering / technical portfolio** · `Static website`
+
+Selected engineering work, research and project documentation; conceptual visuals are labeled.
+<!-- /project-brief -->
+
 A dependency-free static portfolio with seven dedicated hash-routed project showcases, responsive navigation, specification grids and an interactive perspective renderer. All site code and display illustrations are original.
+
+## Profile and project index
+
+The [engineering profile README](docs/GITHUB_PROFILE.md) is a concise introduction and index of selected public repositories.
 
 ## Preview locally
 
