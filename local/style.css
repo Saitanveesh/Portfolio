@@ -789,3 +789,13 @@ body>footer.acrom-footer{display:block;position:relative;isolation:isolate;backg
 @media(max-width:1050px){.acrom-footer .acrom-footer-directory{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.acrom-footer .acrom-footer-identity{grid-column:1/-1}.acrom-footer-identity p{max-width:48ch}}
 @media(max-width:620px){.acrom-footer .acrom-footer-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.acrom-footer .acrom-footer-wordmark{margin-block:35px 15px}.acrom-footer-group h2{font-size:13px}.acrom-footer-group>a{font-size:15px}.acrom-footer .acrom-footer-bottom{font-size:12px}.acrom-footer-top svg{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.acrom-footer a,.acrom-footer-top svg{transition:none}}
+
+/* SIVRAK: typography-led product identity, with the existing vector emblem. */
+#content.product-page>.sivrak-hero{background:#101010;padding-block:clamp(36px,5.5vw,84px);border-bottom:1px solid #ffffff35}
+.sivrak-hero .terrain-product-inner{min-height:clamp(245px,25vw,380px);grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.product-page .sivrak-hero .terrain-product-copy h1{font-size:clamp(38px,5vw,76px);font-weight:500;letter-spacing:.17em;margin:clamp(24px,3vw,44px) 0 22px;line-height:1.1}
+.product-page .sivrak-hero .detail-lead p{font-weight:600;color:#f5f5f5;max-width:45ch;font-size:clamp(19px,1.8vw,27px)}
+.product-page .sivrak-hero .product-expansion{margin:18px 0 0;color:#bdbdbd;font-size:clamp(16px,1.3vw,20px);line-height:1.55}
+.sivrak-hero .terrain-product-emblem{color:#fff;filter:none}
+.terrain-catalog .catalog-sivrak h3{letter-spacing:.115em}
+@media(max-width:700px){.sivrak-hero .terrain-product-inner{grid-template-columns:minmax(0,1fr);min-height:0}.product-page .sivrak-hero .terrain-product-copy h1{font-size:clamp(32px,8vw,54px);letter-spacing:.12em}}
