@@ -316,3 +316,35 @@ body:has(#content>:is(.light,.contact-section):last-child)>footer{background-ima
 @media(max-width:1000px){.defense-hero .defense-hero-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}.defense-hero .defense-headline h1{font-size:clamp(35px,5.8vw,67px)}}
 @media(max-width:620px){.home-hero.defense-hero .hero-shell{min-height:max(480px,calc(100svh - var(--header-h)));padding-block:42px 58px}.defense-hero .defense-hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}.defense-emblem{grid-row:1;width:min(48vw,215px);justify-self:start}.defense-hero .defense-headline h1{font-size:clamp(33px,8.6vw,55px)}.defense-hero .hero-line-secondary{font-size:.86em}}
 @media(prefers-reduced-motion:reduce){.defense-emblem{animation:none!important}}
+
+/* Company body: a continuous dark editorial surface. Approved hero rules untouched. */
+#content>.company-mission,#content>.company-programs,#content>.company-research,#content>.company-contact{background:#121310;color:#eeede7;background-image:none;border:0;padding-block:clamp(58px,7vw,110px)}
+.company-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);align-items:start;gap:clamp(24px,5vw,90px);margin-bottom:clamp(32px,5vw,72px)}
+.company-heading h2{font-size:clamp(43px,6vw,94px);line-height:1;letter-spacing:-.055em}
+.company-heading>p{font-size:clamp(19px,2vw,29px);line-height:1.5;color:#bfc2b8;max-width:38ch}
+.company-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,62px)}
+.company-principles article{border-top:1px solid #ffffff35;padding-top:24px}
+.company-principles h3{font-size:clamp(25px,3vw,43px);line-height:1.15;margin-bottom:15px}
+.company-principles p,.company-study p{color:#bfc2b8;font-size:clamp(17px,1.5vw,23px);line-height:1.65}
+#content>.company-programs,#content>.company-research,#content>.company-contact{border-top:1px solid #ffffff16}
+.company-programs .directory-row{grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr) 54px}
+.program-name,.program-summary{min-width:0;display:grid;gap:10px}
+.program-name>span,.program-summary>span{font-size:15px;line-height:1.4;color:#aeb2a7}
+.program-name h3{font-size:clamp(28px,3.5vw,60px);line-height:1.08}
+.company-study{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:clamp(30px,7vw,110px);border-top:1px solid #ffffff35;padding-top:clamp(28px,4vw,58px)}
+.company-venue{display:block;color:#bfc2b8;font-size:17px;margin-bottom:22px}
+.company-study h3{font-size:clamp(30px,4.5vw,65px);line-height:1.08;max-width:19ch;margin-bottom:22px}
+.company-link{display:inline-flex;gap:22px;border-bottom:1px solid #ffffff70;padding:8px 0;margin-top:26px;font-size:18px}
+.company-link:hover{border-color:#fff}
+.company-research-metrics{display:grid;gap:0}
+.company-research-metrics>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px;border-bottom:1px solid #ffffff35;padding:18px 0}
+.company-research-metrics strong{font-size:clamp(30px,4vw,62px);font-weight:400;letter-spacing:-.05em}
+.company-research-metrics span{color:#bfc2b8;font-size:17px;line-height:1.4}
+.company-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.company-contact-grid>a{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;border-top:1px solid #ffffff35;padding:24px 0;min-width:0}
+.company-contact-grid>a>span:first-child{grid-column:1/-1;color:#aeb2a7;font-size:16px}
+.company-contact-grid strong{font-size:clamp(17px,1.7vw,25px);font-weight:400;overflow-wrap:anywhere;line-height:1.4}
+.company-contact-grid>a:hover strong{text-decoration:underline;text-underline-offset:5px}
+body>.company-footer{background:#121310;background-image:none;border-top:1px solid #ffffff25}
+@media(max-width:900px){.company-programs .directory-row{grid-template-columns:36px minmax(0,1fr) 48px;gap:12px 20px}.program-name{grid-column:2;grid-row:1}.program-summary{grid-column:2;grid-row:2}.company-heading,.company-study{grid-template-columns:1fr}.company-principles,.company-contact-grid{grid-template-columns:1fr;gap:24px}}
+@media(max-width:480px){.company-programs .directory-row{grid-template-columns:25px minmax(0,1fr) 37px;gap:9px 12px}.program-name>span,.program-summary>span{font-size:13px}}
