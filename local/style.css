@@ -114,3 +114,33 @@
 
 /* Consistent project cards and uncropped research illustration. */
 .publication-image{background:#101210}.publication-image img{width:100%;height:100%;object-fit:contain;object-position:center}.project-gallery .project-card:nth-child(n){grid-column:span 6}.project-gallery .project-card:nth-child(n) .project-media{height:clamp(280px,31vw,540px)}.project-gallery .project-card[data-project="vyoma"] img{object-fit:contain}.contact-link span:first-child{overflow-wrap:anywhere}@media(max-width:620px){.project-gallery .project-card:nth-child(n){grid-column:1/-1}.project-gallery .project-card:nth-child(n) .project-media{height:auto;aspect-ratio:1.35}}
+
+/* Conference edition: cybersecurity-led identity, consistently sized cards. */
+.hero-compact .hero-main{max-width:1220px}
+.hero-compact .hero-shell{padding-top:clamp(72px,11vh,135px);padding-bottom:clamp(45px,7vh,90px)}
+.hero-compact h1{font-size:clamp(54px,7.8vw,126px);line-height:1.04;letter-spacing:-.055em}
+.hero-compact .hero-line-secondary{font-size:.72em;letter-spacing:-.045em}
+.hero-compact .hero-summary{max-width:58ch;margin-top:26px;color:#e0e1d9}
+.hero-compact .hero-research{display:inline-flex;align-items:center;gap:14px;font-size:18px;padding:13px 4px;border-bottom:1px solid #ffffff60;min-height:54px}
+.hero-compact .hero-research:hover{border-bottom-color:#fff}
+.home-hero.hero-compact:after{background:linear-gradient(90deg,#080908c4 0%,#08090860 65%,#08090820),linear-gradient(0deg,#080908d9,transparent 70%)}
+.project-gallery .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3vw,56px) clamp(20px,2.2vw,38px)}
+.project-gallery .project-card:nth-child(n){grid-column:auto;min-width:0}
+.project-gallery .project-card:nth-child(n) .project-media{height:auto;aspect-ratio:4/3;overflow:hidden}
+.project-gallery .project-card:nth-child(n) .gallery-title h3{font-size:clamp(29px,3.6vw,57px);line-height:1.04;max-width:16ch;overflow-wrap:normal}
+.project-gallery .project-card[data-project="5g"] .gallery-title h3,.project-gallery .project-card[data-project="hrot"] .gallery-title h3{font-size:clamp(26px,3vw,47px)}
+.project-gallery .project-card .gallery-title{padding:clamp(17px,2.5vw,40px)}
+.project-gallery .project-card .media-slot{width:100%;height:100%;background:#101210;overflow:hidden}
+.project-gallery .project-card .media-slot img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;transform:none}
+.project-gallery .project-card:hover .media-slot img{transform:none;filter:brightness(1.07)}
+.project-gallery .project-card[data-project="sram-puf"] .media-slot{padding-bottom:clamp(36px,4vw,66px)}
+.project-gallery .project-card .media-slot.conference-art img{object-fit:cover}
+.project-gallery .project-card .project-media:after{background:linear-gradient(0deg,#080908ef, #08090835 42%,transparent 67%)}
+.project-gallery .card-meta{min-height:0;padding:18px 0 4px}
+.project-gallery .card-meta p{max-width:65ch}
+.project-gallery .card-credit:not([hidden]){display:block;font-size:13px;color:#aeb1a8;margin-top:8px;line-height:1.4}
+.detail-cover .media-slot.conference-art img{object-fit:contain;max-height:75vh;background:#101210}
+.publication-image{min-height:0;height:auto;aspect-ratio:16/9}
+.publication-image img{width:100%;height:100%;object-fit:contain;transform:none}
+@media(max-width:900px){.hero-compact h1{font-size:clamp(46px,9vw,85px)}.hero-compact .hero-line-secondary{font-size:.68em}}
+@media(max-width:620px){.hero-compact h1{font-size:clamp(38px,10vw,60px)}.hero-compact .hero-line-secondary{font-size:.68em}.hero-compact .hero-research{font-size:16px}.project-gallery .project-grid{grid-template-columns:minmax(0,1fr)}.project-gallery .project-card:nth-child(n) .gallery-title h3{font-size:clamp(28px,7.8vw,44px)}.project-gallery .project-card .project-media{aspect-ratio:4/3}}
