@@ -584,3 +584,67 @@ body>.minimal-footer{display:flex;align-items:center;flex-wrap:wrap;gap:20px 30p
 .product-page .next:hover{background:#20241e}
 @media(max-width:760px){.catalog-card:nth-child(n){border-right:0;border-bottom:1px solid var(--ad-rule);min-height:0}.catalog-card:last-child{border-bottom:0}.catalog-card-copy{gap:12px}.product-page .problem-grid,.product-page .overview-section .overview,.product-page .clean-details article{grid-template-columns:1fr;gap:18px}.product-page .clean-workflow{grid-template-columns:1fr}.product-page .detail-head h1,.product-page .detail-head h1.long{font-size:clamp(36px,8vw,55px)}.product-page .index-links a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.catalog-card,.catalog-card:after,.catalog-card h3{transition:none}.catalog-card:hover h3,.catalog-card:focus-visible h3{transform:none}}
+
+/* Terrain-led identity: one open composition, not a grid of bordered cards. */
+#content>.terrain-catalog{
+  position:relative;isolation:isolate;overflow:hidden;
+  background-color:#111310;
+  background-image:linear-gradient(90deg,rgba(9,11,9,.93) 0%,rgba(9,11,9,.79) 48%,rgba(9,11,9,.48) 100%),linear-gradient(0deg,#111310 0%,transparent 15%,transparent 85%,#111310 100%),url("assets/terrain.jpg");
+  background-size:cover;background-repeat:no-repeat;background-position:center;
+  padding-block:clamp(58px,7vw,112px);
+  border:0;color:var(--ad-text);
+}
+#content>.terrain-catalog.catalog-tech-home{
+  background-image:linear-gradient(90deg,rgba(9,11,9,.93) 0%,rgba(9,11,9,.79) 48%,rgba(9,11,9,.48) 100%),linear-gradient(0deg,#111310 0%,transparent 15%,transparent 85%,#111310 100%),url("assets/terrain.jpg");
+  background-position:center,center,center 65%;
+}
+.terrain-catalog-inner,.terrain-product-inner{max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(35px,7vw,110px);align-items:center}
+.terrain-catalog-main,.terrain-product-copy{min-width:0}
+.terrain-catalog .catalog-heading{margin:0 0 clamp(26px,3vw,48px)}
+.terrain-catalog .catalog-heading h1,.terrain-catalog .catalog-heading h2{font-size:clamp(40px,5vw,75px);font-weight:400;letter-spacing:-.055em;line-height:1.08}
+.terrain-catalog .catalog-platforms,.terrain-catalog .catalog-technologies{display:flex;flex-direction:column;gap:0;border:0;background:transparent;margin:0}
+.terrain-catalog .catalog-platforms .catalog-card,.terrain-catalog .catalog-technologies .catalog-card{
+  display:block;min-height:0;border:0;border-bottom:1px solid #e4e8db33;background:transparent;
+  padding:clamp(20px,2.8vw,40px) 0;overflow:visible;transition:padding-left .35s var(--ease),background .35s;
+}
+.terrain-catalog .catalog-card:first-child{border-top:1px solid #e4e8db33}
+.terrain-catalog .catalog-card-copy{display:grid;gap:10px;max-width:none}
+.terrain-catalog .catalog-card h3{font-size:clamp(28px,3vw,47px);line-height:1.13;font-weight:400;letter-spacing:.045em;transition:color .3s}
+.terrain-catalog .catalog-card p{font-size:clamp(17px,1.35vw,21px);color:#e0e2da;line-height:1.5;max-width:58ch}
+.terrain-catalog .catalog-expansion{font-size:clamp(14px,1.1vw,17px)!important;color:#c0c5b8!important;max-width:62ch}
+.terrain-catalog .catalog-card:before{inset:0;opacity:0;pointer-events:none;background:radial-gradient(ellipse at var(--px,60%) var(--py,40%),#c8d1ba16,transparent 70%)}
+.terrain-catalog .catalog-card:after{height:1px;background:#e1e5da}
+.terrain-catalog .catalog-platforms .catalog-card:hover,.terrain-catalog .catalog-technologies .catalog-card:hover,.terrain-catalog .catalog-card:focus-visible{background:transparent;padding-left:12px}
+.terrain-catalog .catalog-card:hover h3,.terrain-catalog .catalog-card:focus-visible h3{transform:none;color:white}
+.terrain-catalog .catalog-card:hover:before,.terrain-catalog .catalog-card:focus-visible:before{opacity:1}
+.terrain-catalog .catalog-card:focus-visible{outline-offset:4px}
+.terrain-catalog-emblem,.terrain-product-emblem{width:min(100%,420px);justify-self:center;color:#eeefe9;filter:drop-shadow(0 8px 22px #0006)}
+.terrain-catalog-emblem svg,.terrain-product-emblem svg{display:block;width:100%;height:auto}
+#content>.terrain-catalog.standalone-catalog{min-height:calc(100svh - var(--header-h));display:grid;align-items:center}
+#content.product-page{background:#111310 url("assets/terrain.jpg") center/cover fixed no-repeat}
+#content.product-page>.terrain-product-hero{
+  background:linear-gradient(90deg,#0a0c0ae8 0%,#0a0c0ac9 48%,#0a0c0a70 100%);
+  padding-block:clamp(52px,8vw,115px);border-bottom:1px solid #ffffff26;
+}
+.terrain-product-inner{min-height:clamp(245px,30vw,430px)}
+.product-page .terrain-product-hero .detail-head h1{max-width:100%}
+.product-page .terrain-product-copy h1{overflow-wrap:normal;word-break:normal}
+.product-page .terrain-product-emblem{width:min(100%,380px)}
+#content.product-page>.product-section{background:#10120ff2;background-image:none}
+.product-page .project-index{background:#111310f5}
+#content.product-page>.next{background:#111310ee}
+#content>.channel-section{background:#111310}
+@media(max-width:900px){
+ .terrain-catalog-inner,.terrain-product-inner{grid-template-columns:minmax(0,1.5fr) minmax(0,.75fr);gap:30px}
+ .terrain-catalog-emblem,.terrain-product-emblem{width:min(100%,300px)}
+}
+@media(max-width:700px){
+ #content>.terrain-catalog{padding-block:45px}
+ .terrain-catalog-inner,.terrain-product-inner{grid-template-columns:minmax(0,1fr);gap:24px}
+ .terrain-catalog-emblem,.terrain-product-emblem{grid-row:1;width:min(42vw,190px);justify-self:end}
+ .terrain-product-inner{min-height:0}
+ .terrain-catalog .catalog-card h3{font-size:clamp(26px,6vw,37px)}
+ #content.product-page{background-attachment:scroll;background-size:auto 100%;background-position:center top}
+ #content.product-page>.terrain-product-hero{background:linear-gradient(90deg,#0a0c0aea,#0a0c0aa0)}
+}
+@media(prefers-reduced-motion:reduce){.terrain-catalog .catalog-card,.terrain-catalog .catalog-card:before,.terrain-catalog .catalog-card:after,.terrain-catalog .catalog-card h3{transition:none}.terrain-catalog .catalog-card:hover,.terrain-catalog .catalog-card:focus-visible{padding-left:0}}

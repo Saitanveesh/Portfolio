@@ -30,7 +30,7 @@ directory.addEventListener('pointerleave',clearDirectory,{signal});
 }
 let entryObserver=null;
 if(!reduced()&&typeof IntersectionObserver==='function'){
-const entries=all('.catalog-card,.channel-inner,.directory-row,.clean-workflow article,.clean-details article',root);
+const entries=all('.catalog-card,.terrain-catalog-emblem,.terrain-product-emblem,.channel-inner,.directory-row,.clean-workflow article,.clean-details article',root);
 entryObserver=new IntersectionObserver(items=>{let order=0;for(const item of items){if(!item.isIntersecting)continue;entryObserver.unobserve(item.target);if(item.target.animate){item.target.animate([{opacity:.72,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:540,delay:Math.min(order++,3)*55,easing:'cubic-bezier(.2,.7,.2,1)'});}}},{threshold:.12});
 entries.forEach(el=>entryObserver.observe(el));
 }
