@@ -124,4 +124,5 @@ ev.preventDefault();if(routeFrame){cancelAnimationFrame(routeFrame);routeFrame=0
 });
 toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
 $('.skip').onclick=ev=>{ev.preventDefault();main.focus();main.scrollIntoView()};
+document.querySelector('.acrom-footer')?.addEventListener('click',ev=>{const top=ev.target.closest('[data-footer-top]'),sameHome=ev.target.closest('a[href="#home"]')&&(!location.hash||location.hash==='#home');if(top||sameHome){if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
 window.addEventListener('hashchange',route);route();
