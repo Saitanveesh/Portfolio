@@ -174,3 +174,17 @@
 @media(max-width:700px){.channel-section .contact-layout{grid-template-columns:1fr}.channel-section .contact-link{grid-template-columns:38px minmax(0,1fr) 22px;gap:13px}.contact-symbol{width:34px;height:34px}.contact-symbol svg{width:27px;height:27px}}
 @media(max-width:620px){.hero-compact h1{font-size:clamp(34px,8.6vw,53px)}.hero-compact .hero-line-secondary{font-size:.78em}.hero-compact .hero-line{overflow:visible}.channel-signal{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.channel-signal i{animation:none}.channel-section .contact-link,.contact-arrow{transition:none}}
+
+/* Shorter logo sequence and minimal identity signature. */
+.boot-pending .boot-screen,.boot-pending .header .brand svg,.boot-pending .header .brand span{animation-duration:4.9s}
+.boot-signature{position:absolute;z-index:2;top:calc(50% + clamp(94px,9.5vw,142px));left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;width:min(90vw,420px);color:#e7e8e0;text-align:center;opacity:0;animation:boot-signature-in .5s .38s ease-out forwards;transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.boot-signature>span:first-child{font-size:clamp(15px,1.5vw,23px);font-weight:600;letter-spacing:.2em}
+.boot-signature .boot-domain{font-size:clamp(10px,1vw,13px);letter-spacing:.13em;color:#b3b7ad}
+.boot-load-line{display:block;position:relative;width:116px;height:1px;margin-top:6px;background:#ffffff24;overflow:hidden}
+.boot-load-line:after{content:'';position:absolute;inset:0;background:#d9ded2;transform-origin:left;animation:boot-line 1.6s .38s cubic-bezier(.25,.7,.2,1) both}
+.boot-depart .boot-signature{animation:none;opacity:0;transform:translate(-50%,-6px)}
+.boot-glitch .boot-mark .glitch-upper,.boot-glitch .boot-mark .glitch-lower{animation-duration:.48s}
+@keyframes boot-signature-in{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes boot-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-height:460px){.boot-signature{top:auto;bottom:12%;gap:5px}}
+@media(prefers-reduced-motion:reduce){.boot-signature,.boot-load-line:after{animation:none}}
