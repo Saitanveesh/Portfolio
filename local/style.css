@@ -690,3 +690,41 @@ html,body{background:#0b0b0b;color:#f4f4f4}
 #content>.channel-section,body>.minimal-footer{background:#101010}
 button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff}
 @media(max-width:700px){#content>.terrain-catalog:after{background:linear-gradient(90deg,#080808d0,#08080880),linear-gradient(0deg,#101010,transparent 15%,transparent 85%,#101010)}#content.product-page:before{position:absolute;background-size:auto 100%;background-position:center top}#content.product-page>.terrain-product-hero{background:linear-gradient(90deg,#080808c9,#08080880)}}
+
+/* Seamless homepage: one stationary terrain layer, shared by all home sections. */
+#content:has(>.defense-hero){
+  position:relative;
+  isolation:isolate;
+  background:#101010;
+}
+#content:has(>.defense-hero)::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:url("assets/terrain.jpg") center/cover no-repeat;
+  filter:grayscale(1) brightness(.88);
+}
+#content:has(>.defense-hero)::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(90deg,#080808b8 0%,#08080865 60%,#08080835 100%);
+}
+#content:has(>.defense-hero)>:is(.defense-hero,.terrain-catalog,.terrain-catalog.catalog-tech-home,.channel-section){
+  background:transparent;
+  border-block:0;
+}
+#content:has(>.defense-hero)>.defense-hero>.hero-image{
+  visibility:hidden;
+}
+#content:has(>.defense-hero)>.defense-hero::after,
+#content:has(>.defense-hero)>.terrain-catalog::before,
+#content:has(>.defense-hero)>.terrain-catalog::after{
+  content:none;
+  background:none;
+  animation:none;
+}
