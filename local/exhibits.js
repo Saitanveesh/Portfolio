@@ -24,7 +24,7 @@ const refs={
  'sram-puf':{file:'stm32-reference.jpg',credit:'STM32 Nucleo-F411RE reference photograph — Thomas Springer, CC0. Not the two laboratory units.',url:'https://commons.wikimedia.org/wiki/File:Embedded_World_2016,_Stm32_Nucleo.jpg'},
  '5g':{file:'5g-reference.jpg',credit:'Commercial 5G module reference — © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons). Not the project PCB.',url:'https://commons.wikimedia.org/wiki/File:Deutsche_Telekom_5G-Empf%C3%A4nger_SE_-_board_-_Quectel_RG520N-EU-1450.jpg'}
 };
-const conferenceArt={"acrom":"Illustration of visual navigation; not flight-test data.","hrot":"Concept render; not the HROT PCB.","5g":"Concept render of communications hardware; not a manufactured module.","vyoma":"Concept render of a dual-GPS quadcopter; not the actual aircraft.","kingsley":"Concept artwork; not the purchased CAD model or a photograph.","counter-uav":"Illustration of an airspace monitoring display; not recorded observations."};
+const conferenceArt={"acrom":"Illustration of visual navigation; not flight-test data.","hrot":"Concept render; not the HROT PCB.","5g":"Concept render of communications hardware; not a manufactured module.","vyoma":"Concept render of a dual-GPS quadcopter; not the actual aircraft.","kingsley":"Aircraft concept artwork.","counter-uav":"Illustration of an airspace monitoring display; not recorded observations."};
 const originals={acrom:'acrom.jpg',vihanga:'vihanga.jpg','sram-puf':'sram-puf.jpg',hrot:'hrot.jpg',kingsley:'kingsley.jpg','counter-uav':'counter-uav.jpg','5g':'5g.jpg',vyoma:'vyoma.jpg'};
 const charts=[
  ['Board 1',4.9012],['Board 2',4.7963],['Between boards',50.41]

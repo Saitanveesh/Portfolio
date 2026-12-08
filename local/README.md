@@ -7,3 +7,7 @@ Local artwork is illustrative, not actual flight photos, CAD, satellite data or 
 ## V3
 
 Run from the repository root: `node local/server.js`. The seven original project routes and homepage remain. No new npm dependencies or runtime external requests. V3 adds local project exhibits, a WebGL studio artwork viewer, measured SRAM-PUF results and optional local reference photographs. Run `node local/prepare-media.js` to cache licensed reference images, or place your own approved photos in `local/media/`. See the media README for filenames and credits. Kingsley is not an exact model and the source CAD is not included. WebGL support depends on the browser; static artwork is the fallback.
+
+## Design credits
+
+Kingsley is a project based on the purchased reference design by Dave_C_FPV, High-Speed FPV Quadcopter v1.0. The underlying design is not claimed as original. Portfolio illustrations are not engineering CAD or flight evidence. Source design files are not redistributed.
