@@ -732,3 +732,35 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff}
   background:none;
   animation:none;
 }
+
+/* Discreet founder and investor access; existing hero and catalog rules unchanged. */
+#content>.leadership-entry{background:transparent;color:#f5f5f5;background-image:none;border:0;padding-block:clamp(30px,5vw,70px)}
+.leadership-inner{max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,7vw,100px)}
+.leadership-link{display:grid;gap:12px;align-content:start;min-width:0;border-top:1px solid #ffffff60;padding-block:22px 15px;transition:color .25s;position:relative}
+.leadership-link:after{content:'';position:absolute;top:0;left:0;height:1px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.leadership-link:hover:after,.leadership-link:focus-visible:after{transform:scaleX(1)}
+.leadership-link>span{font-size:clamp(16px,1.2vw,19px);color:#e0e0e0}
+.leadership-link h2{font-size:clamp(29px,3.2vw,49px);font-weight:400;letter-spacing:-.04em;line-height:1.12}
+.leadership-link p{font-size:clamp(16px,1.3vw,20px);color:#dedede;line-height:1.5}
+#content>.leadership-page{position:relative;isolation:isolate;min-height:calc(100svh - var(--header-h));background:#101010;color:#f5f5f5;padding-block:clamp(50px,7vw,105px);border:0}
+.leadership-page:before,.leadership-page:after{content:'';position:absolute;inset:0;z-index:-2;pointer-events:none}
+.leadership-page:before{background:url("assets/terrain.jpg") center/cover no-repeat;filter:grayscale(1) brightness(.88)}
+.leadership-page:after{z-index:-1;background:linear-gradient(90deg,#080808f0,#080808dc 58%,#08080880)}
+.leadership-page-inner{max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:clamp(30px,7vw,105px)}
+.leadership-copy{min-width:0}
+.leadership-copy h1{font-size:clamp(43px,5.6vw,86px);font-weight:400;line-height:1.06;letter-spacing:-.055em;margin-bottom:26px}
+.leadership-copy p{max-width:61ch;font-size:clamp(17px,1.4vw,22px);line-height:1.65;color:#dedede;margin-bottom:18px}
+.leadership-copy .leadership-lead{font-size:clamp(23px,2.2vw,34px);line-height:1.35;color:#f5f5f5;margin-bottom:26px}
+.leadership-emblem{width:min(100%,380px);justify-self:center;color:#f5f5f5}
+.leadership-emblem svg{display:block;width:100%;height:auto}
+.founder-signature{display:grid;gap:7px;margin-top:36px}
+.founder-signature strong{font-size:23px;font-weight:500}
+.founder-signature span{font-size:16px;color:#c9c9c9}
+.capital-focus{border-block:1px solid #ffffff40;padding-block:22px;margin-block:26px}
+.capital-focus h2{font-size:25px;font-weight:400;margin-bottom:12px}
+.capital-focus a,.leadership-page-bottom a{display:inline-block;border-bottom:1px solid #ffffff60;padding-bottom:4px;margin-right:24px;font-size:16px}
+.capital-access{margin-block:5px 18px}
+.leadership-copy .capital-disclosure{font-size:14px;color:#c5c5c5}
+.leadership-page-bottom{max-width:1600px;margin:clamp(35px,5vw,70px) auto 0;padding-top:24px;border-top:1px solid #ffffff40}
+@media(max-width:700px){.leadership-inner,.leadership-page-inner{grid-template-columns:1fr;gap:24px}.leadership-emblem{grid-row:1;width:min(40vw,180px);justify-self:end}.leadership-link h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.leadership-link,.leadership-link:after{transition:none}}
