@@ -300,3 +300,39 @@ footer{background-color:var(--surface-dark);border-top:0}
 body:has(#content>:is(.light,.contact-section):last-child) #content>:is(.light,.contact-section):last-child{--fade-bottom:var(--blend-light-mid);--fade-bottom-size:44px}
 body:has(#content>:is(.light,.contact-section):last-child)>footer{background-image:var(--blend-mid-dark);background-position:top center;background-size:100% 44px;background-repeat:no-repeat}
 @media(max-width:620px){:root{--blend-span:48px}}
+
+/* Independent venture presentation. No project artwork or personal hero actions. */
+body.venture-mode{background:#0e100e;color:#eeeee9}
+body.venture-mode>.header{background:#0e100ef5;border-bottom-color:#ffffff16}
+body.venture-mode>.header .brand{letter-spacing:.13em}
+body.venture-mode>footer{display:none}
+#content>.venture-hero{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:calc(100svh - var(--header-h));padding-block:clamp(76px,11vh,145px) clamp(95px,12vh,160px);background:#0e100e;color:#f2f2eb}
+.venture-hero:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 79% 44%,#30352e 0%,#1b1f1a 28%,transparent 63%),linear-gradient(130deg,#151814,#0e100e 65%)}
+.venture-hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#121310,transparent 23%),repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ffffff06 calc(25% - 1px) 25%)}
+.venture-hero-inner{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,70px)}
+.venture-hero-copy h1{font-size:clamp(43px,5.9vw,104px);letter-spacing:-.055em;line-height:1.08;font-weight:400;max-width:14ch;animation:venture-enter .95s var(--ease) both}
+.venture-hero-copy h1 span{font-size:.76em;line-height:1.15;display:inline-block;margin-top:.14em;color:#c7cbc0}
+.venture-emblem{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1;min-width:0;color:#f0f0e9;animation:venture-enter 1.15s .1s var(--ease) both}
+.venture-emblem:before{content:'';position:absolute;inset:8%;border:1px solid #ffffff15;border-radius:50%;box-shadow:0 0 0 36px #ffffff03,0 0 0 72px #ffffff02;z-index:-1}
+.venture-emblem svg{width:82%;height:auto;filter:drop-shadow(0 14px 24px #0008);animation:venture-emblem-float 8s ease-in-out infinite}
+.venture-emblem-line{position:absolute;inset:14%;border-radius:50%;border:1px solid transparent;border-top-color:#ffffff35;transform:rotate(-35deg);animation:venture-orbit 28s linear infinite;pointer-events:none}
+.venture-scroll{position:absolute;bottom:clamp(24px,4vh,50px);left:var(--g);width:48px;height:48px;border:1px solid #ffffff40;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#d7dbd1;transition:background .3s,color .3s}
+.venture-scroll:hover,.venture-scroll:focus-visible{background:#eeeee9;color:#101210}
+#content>.venture-focus,#content>.venture-principle,#content>.venture-contact{background:#121310;color:#eeeee9;border-top:1px solid #ffffff16;padding-block:clamp(52px,7vw,105px)}
+.venture-section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,5vw,85px);align-items:start}
+.venture-section-head h2{font-size:clamp(39px,5vw,78px);letter-spacing:-.05em;line-height:1.05}
+.venture-section-head p,.venture-section-head>a{font-size:clamp(19px,2vw,29px);line-height:1.5;color:#c5c8bf;overflow-wrap:anywhere}
+.venture-domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:clamp(40px,6vw,84px)}
+.venture-domains article{border-top:1px solid #ffffff36;padding:25px 0}
+.venture-domains h3{font-size:clamp(26px,3vw,42px);margin-bottom:17px;line-height:1.12}
+.venture-domains p,.venture-note p{font-size:clamp(17px,1.5vw,22px);color:#b8bdb2;line-height:1.6}
+.venture-note{margin-top:34px;max-width:62ch}
+.venture-note a{display:inline-flex;gap:15px;border-bottom:1px solid #ffffff60;padding-bottom:6px;margin-top:18px;font-size:17px}
+.venture-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px;background:#121310;border-top:1px solid #ffffff16;color:#b8bdb2;font-size:15px}
+.venture-footer a{display:flex;align-items:center;gap:16px}.venture-footer svg{width:34px;color:#eeeee9}
+@keyframes venture-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes venture-orbit{to{transform:rotate(325deg)}}
+@keyframes venture-emblem-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:850px){.venture-hero-inner{grid-template-columns:minmax(0,1fr) minmax(0,.65fr)}.venture-hero-copy h1{font-size:clamp(37px,6.4vw,65px)}}
+@media(max-width:620px){#content>.venture-hero{padding-block:42px 86px;min-height:calc(100svh - var(--header-h))}.venture-hero-inner{grid-template-columns:minmax(0,1fr);gap:26px}.venture-emblem{grid-row:1;width:min(60vw,250px);justify-self:center}.venture-hero-copy h1{font-size:clamp(36px,9.2vw,57px);max-width:none}.venture-section-head,.venture-domains{grid-template-columns:1fr}.venture-domains{gap:8px}.venture-emblem:before{box-shadow:0 0 0 18px #ffffff04,0 0 0 36px #ffffff02}}
+@media(prefers-reduced-motion:reduce){.venture-hero-copy h1,.venture-emblem,.venture-emblem svg,.venture-emblem-line{animation:none!important}.venture-scroll{transition:none}}
