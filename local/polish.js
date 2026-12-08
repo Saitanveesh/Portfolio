@@ -19,6 +19,15 @@ if(hero&&heroImage&&matchMedia('(pointer:fine)').matches&&!reduced()){
 hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;pointerX=((e.clientX-r.left)/r.width-.5)*20;pointerY=((e.clientY-r.top)/r.height-.5)*16;schedule();},{passive:true,signal});
 hero.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;schedule();},{signal});
 }
+// Pointer-responsive emphasis on the image-free project directory.
+const directory=select('.directory-list',root);
+let directoryFrame=0,activeRow=null,px=0,py=0;
+function clearDirectory(){if(activeRow)activeRow.classList.remove('directory-active');activeRow=null;if(directoryFrame){cancelAnimationFrame(directoryFrame);directoryFrame=0;}}
+function updateDirectory(){directoryFrame=0;if(!activeRow)return;activeRow.style.setProperty('--directory-x',px+'px');activeRow.style.setProperty('--directory-y',py+'px');}
+if(directory&&!reduced()&&matchMedia('(pointer:fine)').matches){
+directory.addEventListener('pointermove',ev=>{const row=ev.target.closest('.directory-row');if(!row||!directory.contains(row)){clearDirectory();return;}if(activeRow!==row){clearDirectory();activeRow=row;row.classList.add('directory-active');}const r=row.getBoundingClientRect();px=ev.clientX-r.left;py=ev.clientY-r.top;if(!directoryFrame)directoryFrame=requestAnimationFrame(updateDirectory);},{passive:true,signal});
+directory.addEventListener('pointerleave',clearDirectory,{signal});
+}
 function update(){frame=0;if(closed)return;const top=window.scrollY||0;const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);if(bar)bar.style.transform='scaleX('+Math.min(1,Math.max(0,top/max))+')';
 const boundary=(select('.header')?.offsetHeight||72)+(select('.project-index',root)?.offsetHeight||0)+65;let active=null,closest=-Infinity;
 for(const item of sections){const y=item.section.getBoundingClientRect().top;if(y<=boundary&&y>closest){closest=y;active=item.button;}}
@@ -31,7 +40,7 @@ function schedule(){if(!frame)frame=requestAnimationFrame(update);}
 window.addEventListener('scroll',schedule,{passive:true,signal});window.addEventListener('resize',schedule,{passive:true,signal});
 if(!reduced()&&typeof IntersectionObserver==='function'){observer=new IntersectionObserver(items=>{for(const item of items){if(item.isIntersecting){item.target.classList.add('polish-visible');observer.unobserve(item.target);}}},{threshold:.08});for(const el of all('.project-card,.next,.spec,.step-detail,.problem-grid,.overview,.head-row,.profile-columns',root)){el.classList.add('polish-reveal');observer.observe(el);}}
 schedule();
-return()=>{closed=true;close();abort.abort();observer?.disconnect();if(frame)cancelAnimationFrame(frame);if(bar)bar.style.transform='scaleX(0)';};
+return()=>{closed=true;clearDirectory();close();abort.abort();observer?.disconnect();if(frame)cancelAnimationFrame(frame);if(bar)bar.style.transform='scaleX(0)';};
 }
 window.PortfolioPolish={mount};
 })();
