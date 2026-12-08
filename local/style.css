@@ -254,34 +254,49 @@
 @media(max-width:700px){.achievement-entry{grid-template-columns:minmax(0,1fr);gap:12px}.achievement-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;padding-top:0}.achievement-metrics{gap:12px}.achievement-content h2,.achievement-content h3{margin-bottom:12px}.achievements-page .achievement-heading h1{font-size:clamp(36px,9vw,65px)}}
 @media(prefers-reduced-motion:reduce){.achievement-link{transition:none}}
 
-/* Continuous monochrome surfaces. Fades occupy only the existing empty section padding. */
-:root{--surface-dark:#121310;--surface-light:#eeede7;--surface-seam:clamp(24px,3vw,46px)}
+/* Continuous surfaces: a single eased gradient distributed across both section paddings. */
+:root{
+  --surface-dark:#121310;
+  --surface-light:#eeede7;
+  --surface-mid:#80807c;
+  --blend-span:clamp(48px,6.4vw,102px);
+  --blend-light-mid:linear-gradient(to bottom,#eeede7 0%,#e9e8e2 20%,#d9d8d3 40%,#c1c0bc 60%,#a2a29d 80%,#80807c 100%);
+  --blend-mid-dark:linear-gradient(to bottom,#80807c 0%,#5e5f5b 20%,#3f403c 40%,#272824 60%,#171814 80%,#121310 100%);
+  --blend-dark-mid:linear-gradient(to bottom,#121310 0%,#171814 20%,#272824 40%,#3f403c 60%,#5e5f5b 80%,#80807c 100%);
+  --blend-mid-light:linear-gradient(to bottom,#80807c 0%,#a2a29d 20%,#c1c0bc 40%,#d9d8d3 60%,#e9e8e2 80%,#eeede7 100%);
+}
 #content>.section.light,#content>.contact-section{background-color:var(--surface-light)}
 #content>.section:not(.light):not(.contact-section),#content>.detail-head{background-color:var(--surface-dark)}
-#content>.section{background-repeat:no-repeat;background-position:top center;background-size:100% var(--surface-seam)}
-#content>:is(.light,.contact-section)+.section:not(.light):not(.contact-section){
-  background-image:linear-gradient(to bottom,var(--surface-light),#b5b4af 24%,#575853 65%,var(--surface-dark));
+#content>.section{
+  --fade-top:none;--fade-bottom:none;
+  --fade-top-size:var(--blend-span);--fade-bottom-size:var(--blend-span);
+  background-image:var(--fade-top),var(--fade-bottom);
+  background-position:top center,bottom center;
+  background-size:100% var(--fade-top-size),100% var(--fade-bottom-size);
+  background-repeat:no-repeat;
 }
-#content>:is(.skills-section,.project-directory,.workflow-section,.clean-explore,.project-index)+:is(.light,.contact-section){
-  background-image:linear-gradient(to bottom,var(--surface-dark),#575853 35%,#b5b4af 76%,var(--surface-light));
+#content>:is(.light,.contact-section):has(+.section:not(.light):not(.contact-section)){--fade-bottom:var(--blend-light-mid)}
+#content>:is(.light,.contact-section)+.section:not(.light):not(.contact-section){--fade-top:var(--blend-mid-dark)}
+#content>.section:not(.light):not(.contact-section):has(+:is(.light,.contact-section)){--fade-bottom:var(--blend-dark-mid)}
+#content>.section:not(.light):not(.contact-section)+:is(.light,.contact-section){--fade-top:var(--blend-mid-light)}
+/* Hero and sticky navigation retain dark text-safe surroundings. */
+#content>.home-hero+.light,#content>.project-index+:is(.light,.contact-section){
+  --fade-top:linear-gradient(to bottom,#121310 0%,#1c1d19 14%,#494a45 32%,#80807c 50%,#b7b7b2 68%,#e3e2dc 88%,#eeede7 100%);
 }
-#content>.home-hero+.light{
-  background-image:linear-gradient(to bottom,#090a09,#575853 35%,#b5b4af 76%,var(--surface-light));
+.home-hero.hero-compact:after{
+  background:linear-gradient(to top,#121310,transparent 38px),linear-gradient(90deg,#080908c4 0%,#08090860 65%,#08090820),linear-gradient(0deg,#080908d9,transparent 70%);
 }
 #content>.problem-section,#content>.evidence-section{border-block:0}
-/* Keep the sticky project navigation readable and visually integrated. */
 .project-index{background:#121310f7;color:#eeede7;border-bottom:1px solid #ffffff24}
 .project-index .index-links a,.project-index .index-links button{color:#c2c4bb}
 .project-index .index-links a:hover,.project-index .index-links a[aria-current=location],.project-index .index-links button:hover,.project-index .index-links button[aria-current=location]{color:#f5f5ef;border-bottom-color:#f5f5ef}
+/* The next-project link and footer have smaller safe padding zones. */
 #content>.next{background-color:var(--surface-dark);border-top:0}
 #content>.next:before{background:radial-gradient(ellipse at 75% 75%,#252823,transparent 65%)}
 #content>.next:after{background:none}
-#content>:is(.light,.contact-section)+.next:after{
-  background:linear-gradient(to bottom,var(--surface-light),#b5b4af 24%,#575853 65%,var(--surface-dark)) top center/100% var(--surface-seam) no-repeat;
-}
+#content>:is(.light,.contact-section):has(+.next){--fade-bottom:var(--blend-light-mid);--fade-bottom-size:60px}
+#content>:is(.light,.contact-section)+.next:after{background:var(--blend-mid-dark) top center/100% 60px no-repeat}
 footer{background-color:var(--surface-dark);border-top:0}
-body:has(#content>:is(.light,.contact-section):last-child)>footer{
-  background-image:linear-gradient(to bottom,var(--surface-light),#b5b4af 24%,#575853 65%,var(--surface-dark));
-  background-position:top center;background-size:100% 30px;background-repeat:no-repeat;
-}
-@media(max-width:620px){:root{--surface-seam:28px}}
+body:has(#content>:is(.light,.contact-section):last-child) #content>:is(.light,.contact-section):last-child{--fade-bottom:var(--blend-light-mid);--fade-bottom-size:44px}
+body:has(#content>:is(.light,.contact-section):last-child)>footer{background-image:var(--blend-mid-dark);background-position:top center;background-size:100% 44px;background-repeat:no-repeat}
+@media(max-width:620px){:root{--blend-span:48px}}
