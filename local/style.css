@@ -465,3 +465,64 @@ body>.defense-footer{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px
 @media(max-width:900px){.platform-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-secondary>a:last-child{grid-column:auto;min-height:0}.technology-grid{gap:22px}.technology-all{justify-self:start}}
 @media(max-width:620px){.platform-primary,.platform-secondary,.technology-grid{grid-template-columns:minmax(0,1fr)}.platform-primary .platform-foot h3{font-size:clamp(25px,8cqi,42px)}.platform-secondary .platform-foot h3{font-size:clamp(23px,7cqi,34px)}.technology-grid{gap:30px}}
 @media(prefers-reduced-motion:reduce){.technology-grid>a,.tech-rule,.technology-arrow{transition:none}}
+
+/* Compact corporate catalog. Hero and boot animation remain unchanged. */
+.header nav{gap:clamp(24px,4vw,68px)}
+.header nav a{font-size:clamp(16px,1.4vw,19px)}
+#content>.catalog-section,#content>.technology-exhibition,#content>.channel-section{background:#121310;color:#eeede7;background-image:none;border:0;padding-block:clamp(42px,5vw,78px)}
+.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-bottom:clamp(25px,3vw,44px)}
+.catalog-heading h2{font-size:clamp(38px,4.2vw,66px);line-height:1.05;letter-spacing:-.045em}
+.catalog-heading p{font-size:clamp(16px,1.3vw,20px);color:#b7bdb3;max-width:40ch}
+.catalog-platforms,.catalog-technologies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#44473e;border:1px solid #44473e}
+.catalog-card{position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;min-width:0;gap:clamp(20px,2.4vw,38px);padding:clamp(24px,3.2vw,52px);background:#171a16;transition:background .3s;overflow:hidden}
+.catalog-platforms .catalog-card{min-height:clamp(290px,24vw,375px)}
+.catalog-technologies .catalog-card{min-height:clamp(245px,21vw,330px)}
+.catalog-card:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at var(--px,80%) var(--py,10%),#909b7920,transparent 68%);opacity:.45;transition:opacity .35s}
+.catalog-card:hover:before,.catalog-card:focus-visible:before,.catalog-card.platform-active:before{opacity:1}
+.catalog-card:hover,.catalog-card:focus-visible{background:#20241d}
+.catalog-card-top,.catalog-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.catalog-card-top{color:#c2c7bb;font-size:14px;padding-bottom:13px;border-bottom:1px solid #ffffff22}
+.catalog-mark{width:29px;color:#aeb7a7;opacity:.65}
+.catalog-card-copy{display:grid;align-content:center;gap:12px;min-width:0}
+.catalog-card h3{font-size:clamp(28px,3vw,47px);font-weight:500;letter-spacing:-.035em;line-height:1.13;overflow-wrap:normal;word-break:normal}
+.catalog-vorlant h3,.catalog-vihanga h3,.catalog-vyoma h3,.catalog-sram-puf h3{letter-spacing:.115em}
+.catalog-card p{font-size:clamp(17px,1.4vw,22px);line-height:1.5;max-width:45ch;color:#e0e2da}
+.catalog-expansion{display:block;font-size:clamp(14px,1.1vw,17px)!important;color:#b5bcb0!important;line-height:1.55;max-width:55ch}
+.catalog-access{display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;padding:10px 17px;border:1px solid #aab1a17a;color:#e9ece2;font-size:15px;line-height:1.35;transition:background .25s,color .25s,border-color .25s;letter-spacing:0}
+.catalog-card:hover .catalog-access,.catalog-card:focus-visible .catalog-access,.catalog-access:hover,.catalog-access:focus-visible{background:#e7e9df;color:#151815;border-color:#e7e9df}
+.catalog-bracket{width:20px;height:20px;border-right:1px solid #c7cfb9;border-bottom:1px solid #c7cfb9;opacity:.55;transition:transform .35s var(--ease)}
+.catalog-card:hover .catalog-bracket{transform:translate(3px,3px)}
+#content>.technology-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:clamp(220px,23vw,345px);padding-block:clamp(40px,5vw,72px);background:radial-gradient(ellipse at 90% 50%,#282e25,#151815 64%);border-bottom:1px solid #ffffff25;color:#eeede7}
+.technology-intro-inner{min-width:0;z-index:1}
+.technology-intro h1{font-size:clamp(44px,6vw,86px);line-height:1.05;letter-spacing:-.055em;margin-bottom:20px}
+.technology-intro p{font-size:clamp(18px,1.8vw,27px);color:#c5cbbd;max-width:42ch;line-height:1.5}
+.technology-intro-mark{width:clamp(85px,22vw,320px);flex-shrink:0;color:#c3c9b9;opacity:.18}
+.technology-exhibition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#44473e;border:1px solid #44473e}
+.technology-panel{display:grid;align-content:start;gap:24px;min-width:0;padding:clamp(23px,3vw,46px);background:#191c17;scroll-margin-top:calc(var(--header-h) + 20px)}
+.technology-panel:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:clamp(25px,5vw,80px);background:linear-gradient(120deg,#22271e,#181b16)}
+.technology-panel-heading{border-top:1px solid #9da79280;padding-top:18px;display:grid;gap:16px}
+.technology-panel-heading>span{font-size:15px;color:#bdc4b5}
+.technology-panel h2{font-size:clamp(29px,3.25vw,50px);line-height:1.12;letter-spacing:-.035em;overflow-wrap:normal}
+.technology-panel-copy{display:grid;gap:20px;justify-items:start}
+.technology-panel-copy p{font-size:clamp(17px,1.4vw,22px);line-height:1.55;color:#d9ded2;max-width:52ch}
+.security-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:22px;padding:18px 0;border-block:1px solid #ffffff25}
+.security-evidence>div{display:grid;gap:8px}
+.security-evidence strong{font-weight:400;font-size:clamp(27px,3vw,46px);letter-spacing:-.04em}
+.security-evidence span{font-size:14px;line-height:1.4;color:#b8c0b0}
+.technology-panel:last-child{grid-column:1/-1}
+#content>.channel-section{padding-block:clamp(35px,5vw,72px)}
+.channel-inner{display:flex;justify-content:space-between;align-items:center;gap:25px;border-block:1px solid #ffffff2c;padding:clamp(25px,4vw,55px) 0}
+.channel-inner h2{font-size:clamp(33px,4vw,61px);letter-spacing:-.045em}
+.channel-inner p{font-size:17px;color:#b8beb1;margin-top:12px}
+.channel-access{display:inline-flex;align-items:center;gap:14px;border:1px solid #aab1a180;padding:15px 20px;font-size:17px;transition:background .3s,color .3s;max-width:100%}
+.channel-access:hover,.channel-access:focus-visible{background:#eeede7;color:#151815}
+.channel-icon{width:23px;flex-shrink:0}
+body>.minimal-footer{display:flex;align-items:center;flex-wrap:wrap;gap:20px 30px;padding:28px var(--g);background:#10110f;background-image:none;border-top:1px solid #ffffff20;color:#bbc1b5;font-size:14px}
+.minimal-footer .brand{color:#eeede7;font-size:15px}
+.minimal-footer>span{margin-right:auto}
+.minimal-footer>a:not(.brand):hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.catalog-back{font-size:16px;border-bottom:1px solid #ffffff45;padding-bottom:5px}
+.next .catalog-access{flex-shrink:0;position:relative;z-index:1}
+@media(max-width:760px){.catalog-heading,.channel-inner{align-items:start;flex-direction:column}.technology-panel:first-child{grid-template-columns:minmax(0,1fr)}.technology-exhibition-grid,.catalog-platforms,.catalog-technologies{grid-template-columns:minmax(0,1fr)}.technology-panel:last-child{grid-column:auto}.catalog-platforms .catalog-card,.catalog-technologies .catalog-card{min-height:0}.technology-intro-mark{width:90px}.minimal-footer>span{margin-right:0}}
+@media(max-width:420px){.technology-intro-mark{display:none}.catalog-card h3{font-size:26px}.channel-access{font-size:15px}.next .catalog-access{padding:8px 10px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.catalog-card,.catalog-card:before,.catalog-access,.catalog-bracket,.channel-access{transition:none}}
