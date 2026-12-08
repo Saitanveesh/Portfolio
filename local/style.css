@@ -714,8 +714,12 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline-color:#fff}
   pointer-events:none;
   background:linear-gradient(90deg,#080808b8 0%,#08080865 60%,#08080835 100%);
 }
-#content:has(>.defense-hero)>:is(.defense-hero,.terrain-catalog,.terrain-catalog.catalog-tech-home,.channel-section){
+#content:has(>.defense-hero)>:is(.defense-hero,.terrain-catalog,.terrain-catalog.catalog-tech-home){
   background:transparent;
+  border-block:0;
+}
+#content:has(>.defense-hero)>.channel-section{
+  background:#101010;
   border-block:0;
 }
 #content:has(>.defense-hero)>.defense-hero>.hero-image{
