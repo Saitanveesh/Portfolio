@@ -30,16 +30,16 @@ directory.addEventListener('pointerleave',clearDirectory,{signal});
 }
 let entryObserver=null;
 if(!reduced()&&typeof IntersectionObserver==='function'){
-const entries=all('.catalog-card,.technology-panel,.channel-inner,.directory-row,.clean-workflow article,.clean-details article',root);
+const entries=all('.catalog-card,.channel-inner,.directory-row,.clean-workflow article,.clean-details article',root);
 entryObserver=new IntersectionObserver(items=>{let order=0;for(const item of items){if(!item.isIntersecting)continue;entryObserver.unobserve(item.target);if(item.target.animate){item.target.animate([{opacity:.72,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:540,delay:Math.min(order++,3)*55,easing:'cubic-bezier(.2,.7,.2,1)'});}}},{threshold:.12});
 entries.forEach(el=>entryObserver.observe(el));
 }
 if(directory){
 directory.addEventListener('keydown',ev=>{if(!['ArrowDown','ArrowUp','Home','End'].includes(ev.key)||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;const links=all('.directory-row',directory),i=links.indexOf(ev.target.closest('.directory-row'));if(i<0)return;const next=ev.key==='Home'?0:ev.key==='End'?links.length-1:Math.max(0,Math.min(links.length-1,i+(ev.key==='ArrowDown'?1:-1)));ev.preventDefault();links[next]?.focus();},{signal});
 }
-const pageHeading=select('.detail-head h1,.technology-intro h1',root);
+const pageHeading=select('.detail-head h1,.standalone-catalog h1',root);
 if(pageHeading&&!reduced()&&pageHeading.animate)pageHeading.animate([{opacity:.6,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:620,easing:'cubic-bezier(.2,.7,.2,1)'});
-const platformGrid=select('.catalog-section',root);
+const platformGrid=root;
 let platformFrame=0,platformActive=null,platformX=0,platformY=0;
 function releasePlatform(){if(platformActive)platformActive.classList.remove('platform-active');platformActive=null;if(platformFrame){cancelAnimationFrame(platformFrame);platformFrame=0;}}
 if(platformGrid&&!reduced()&&matchMedia('(pointer:fine)').matches){

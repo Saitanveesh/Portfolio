@@ -526,3 +526,61 @@ body>.minimal-footer{display:flex;align-items:center;flex-wrap:wrap;gap:20px 30p
 @media(max-width:760px){.catalog-heading,.channel-inner{align-items:start;flex-direction:column}.technology-panel:first-child{grid-template-columns:minmax(0,1fr)}.technology-exhibition-grid,.catalog-platforms,.catalog-technologies{grid-template-columns:minmax(0,1fr)}.technology-panel:last-child{grid-column:auto}.catalog-platforms .catalog-card,.catalog-technologies .catalog-card{min-height:0}.technology-intro-mark{width:90px}.minimal-footer>span{margin-right:0}}
 @media(max-width:420px){.technology-intro-mark{display:none}.catalog-card h3{font-size:26px}.channel-access{font-size:15px}.next .catalog-access{padding:8px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.catalog-card,.catalog-card:before,.catalog-access,.catalog-bracket,.channel-access{transition:none}}
+
+/* Shared ACROM Defense design system for every catalog and technical page. */
+:root{--ad-surface:#121310;--ad-panel:#171916;--ad-text:#eeede7;--ad-muted:#bfc4b9;--ad-rule:#ffffff26;--ad-reading:clamp(17px,1.25vw,21px)}
+#content>.catalog-section{padding-block:clamp(38px,5vw,76px);background:var(--ad-surface)}
+.catalog-section .catalog-heading{max-width:1600px;margin-inline:auto;align-items:baseline}
+.catalog-heading h1,.catalog-heading h2{font-size:clamp(39px,4.2vw,66px);line-height:1.05;letter-spacing:-.045em}
+.catalog-platforms,.catalog-technologies{max-width:1600px;margin-inline:auto;gap:0;background:none;border:1px solid var(--ad-rule)}
+.catalog-platforms .catalog-card,.catalog-technologies .catalog-card{display:grid;grid-template-rows:auto 1fr;gap:clamp(22px,3.3vw,48px);min-height:clamp(225px,21vw,320px);background:var(--ad-panel);padding:clamp(24px,3.2vw,48px);border-right:1px solid var(--ad-rule);border-bottom:1px solid var(--ad-rule);transition:background .32s}
+.catalog-card:nth-child(2n){border-right:0}
+.catalog-card:nth-last-child(-n+2){border-bottom:0}
+.catalog-card-top{display:block;line-height:1.4;color:var(--ad-muted);font-size:clamp(14px,1.05vw,16px);border-bottom:1px solid var(--ad-rule);padding-bottom:14px}
+.catalog-card-copy{align-content:start;gap:15px}
+.catalog-card h3{font-size:clamp(29px,3.15vw,46px);line-height:1.12;margin:0;font-weight:500;transition:transform .35s var(--ease),color .3s}
+.catalog-card p{font-size:var(--ad-reading);max-width:48ch;color:var(--ad-text)}
+.catalog-expansion{margin-top:1px}
+.catalog-card:before{opacity:0;background:radial-gradient(ellipse at var(--px,60%) var(--py,40%),#bcc7a717,transparent 65%)}
+.catalog-platforms .catalog-card:hover,.catalog-technologies .catalog-card:hover,.catalog-card:focus-visible{background:#20241e}
+.catalog-card:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:#d7ddce;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);pointer-events:none}
+.catalog-card:hover:after,.catalog-card:focus-visible:after{transform:scaleX(1)}
+.catalog-card:hover h3,.catalog-card:focus-visible h3{transform:translateX(4px);color:#fff}
+.catalog-card:focus-visible{outline:2px solid #d7ddce;outline-offset:-3px}
+#content>.standalone-catalog{min-height:calc(100svh - var(--header-h));padding-block:clamp(42px,6vw,90px)}
+/* A single uninterrupted technical-page surface. No paper panels or transition strips. */
+#content.product-page>.corporate-detail-head{background:var(--ad-surface);color:var(--ad-text);padding-block:clamp(36px,5vw,75px);border-bottom:1px solid var(--ad-rule)}
+.product-page .detail-head h1,.product-page .detail-head h1.long{font-size:clamp(43px,6vw,91px);line-height:1.05;letter-spacing:-.045em;max-width:none;margin:clamp(21px,3vw,42px) 0 17px;overflow-wrap:normal;word-break:normal}
+.product-page .detail-lead{display:block}
+.product-page .detail-lead p{font-size:clamp(19px,1.8vw,26px);line-height:1.5;max-width:62ch;color:var(--ad-muted)}
+.product-page .product-expansion{margin:0 0 18px}
+.product-page .project-index{background:#151714f7;border-color:var(--ad-rule)}
+.product-page .project-index-inner{min-height:54px}
+.product-page .index-links a{font-size:15px;padding:16px 0;min-height:50px}
+.product-page .index-name,.product-page .index-all{font-size:15px}
+#content.product-page>.product-section{color:var(--ad-text);background:var(--ad-surface);background-image:none;border:0;border-bottom:1px solid var(--ad-rule);padding-block:clamp(35px,4.4vw,68px)}
+.product-page .product-section>.head-row,.product-page .product-section>.problem-grid,.product-page .product-section>.overview,.product-page .product-section>.clean-workflow,.product-page .product-section>.clean-details,.product-page .product-section>.evidence-metrics,.product-page .product-section>.ex-chart,.product-page .product-section>.evidence-note{max-width:1600px;margin-inline:auto}
+.product-page .product-section .head-row{margin-bottom:clamp(22px,3vw,40px)}
+.product-page .product-section .head-row h2{font-size:clamp(30px,3.6vw,53px);line-height:1.1;letter-spacing:-.035em}
+.product-page .problem-grid,.product-page .overview-section .overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.product-page .problem-grid h3,.product-page .overview-section .overview h3{font-size:clamp(25px,2.65vw,40px);line-height:1.18;max-width:28ch}
+.product-page .problem-grid p,.product-page .overview-section .overview p,.product-page .clean-details p,.product-page .clean-workflow p{font-size:var(--ad-reading);line-height:1.65;color:var(--ad-muted);max-width:65ch}
+.product-page .problem-grid h4{font-size:19px;margin:22px 0 9px}
+.product-page .spec{gap:22px}
+.product-page .spec div,.product-page .clean-details article,.product-page .clean-workflow article,.product-page .evidence-metrics>div{border-color:var(--ad-rule)}
+.product-page .spec dt,.product-page .evidence-note,.product-page .evidence-metrics span{color:var(--ad-muted);font-size:15px}
+.product-page .spec dd{font-size:clamp(18px,1.7vw,25px);line-height:1.35;margin-top:8px}
+.product-page .clean-workflow{gap:22px 35px}
+.product-page .clean-workflow article{padding:23px 0 12px}
+.product-page .clean-workflow h3,.product-page .clean-details h3{font-size:clamp(23px,2.2vw,34px);line-height:1.2}
+.product-page .clean-workflow h4{font-size:19px;color:var(--ad-text)}
+.product-page .clean-details article{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,65px)}
+.product-page .evidence-metrics b{font-size:clamp(30px,3.5vw,52px)}
+.product-page .evidence-section .ex-chart{max-width:1000px;margin:0 auto 22px}
+#content.product-page>.next{background:var(--ad-panel);background-image:none;min-height:0;padding-block:clamp(32px,4vw,65px);border:0}
+#content.product-page>.next:before,#content.product-page>.next:after{background:none}
+.product-page .next h2{font-size:clamp(30px,3.5vw,52px);line-height:1.12}
+.product-page .next .next-content{max-width:none}
+.product-page .next:hover{background:#20241e}
+@media(max-width:760px){.catalog-card:nth-child(n){border-right:0;border-bottom:1px solid var(--ad-rule);min-height:0}.catalog-card:last-child{border-bottom:0}.catalog-card-copy{gap:12px}.product-page .problem-grid,.product-page .overview-section .overview,.product-page .clean-details article{grid-template-columns:1fr;gap:18px}.product-page .clean-workflow{grid-template-columns:1fr}.product-page .detail-head h1,.product-page .detail-head h1.long{font-size:clamp(36px,8vw,55px)}.product-page .index-links a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.catalog-card,.catalog-card:after,.catalog-card h3{transition:none}.catalog-card:hover h3,.catalog-card:focus-visible h3{transform:none}}
