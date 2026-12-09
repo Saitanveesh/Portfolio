@@ -99,6 +99,7 @@ return setStep;
 function formViewer(c){const ctx=c.getContext('2d');if(!ctx)return()=>{};let yaw=.3,pitch=.1,z=1,w=0,h=0,drag=null;const faces=[];function ell(x,y,a,b,d){const pt=(i,j)=>[x+a*Math.sin(j*Math.PI/24)*Math.cos(i*Math.PI/24),y+b*Math.cos(j*Math.PI/24),d*Math.sin(j*Math.PI/24)*Math.sin(i*Math.PI/24)];for(let i=0;i<48;i++)for(let j=0;j<24;j++)faces.push([pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)]);}ell(0,0,.65,1.8,.52);ell(-.85,-.35,.3,.7,.3);ell(.85,-.35,.3,.7,.3);const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));function rot([x,y,t]){const a=x*Math.cos(yaw)-t*Math.sin(yaw),b=x*Math.sin(yaw)+t*Math.cos(yaw);return[a,y*Math.cos(pitch)-b*Math.sin(pitch),y*Math.sin(pitch)+b*Math.cos(pitch)];}function draw(){ctx.clearRect(0,0,w,h);const scale=Math.min(w,h)*.20*z;const f=faces.map(q=>{const p=q.map(rot),a=p[1].map((v,i)=>v-p[0][i]),b=p[2].map((v,i)=>v-p[0][i]),n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],k=Math.abs((n[0]*-.5+n[1]*.6+n[2]*.8)/(Math.hypot(...n)||1));return {p,d:p.reduce((s,v)=>s+v[2],0)/4,v:Math.round(clamp(18+74*k+76*k**12,0,255))};}).sort((a,b)=>a.d-b.d);for(const {p,v} of f){ctx.beginPath();p.forEach(([x,y,t],i)=>{const k=scale*8/(8-t),X=w/2+x*k,Y=h*.49-y*k;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.closePath();ctx.fillStyle=`rgb(${v},${v+3},${v+2})`;ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();}}function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);w=r.width;h=r.height;c.width=Math.max(1,w*d);c.height=Math.max(1,h*d);ctx.setTransform(d,0,0,d,0,0);draw()}const ro=new ResizeObserver(resize);ro.observe(c);resize();const change=(a,b)=>{yaw+=a;pitch=clamp(pitch+b,-1.2,1.2);draw()}, zoom=k=>{z=clamp(z*k,.55,1.7);draw()};c.onpointerdown=ev=>{c.focus({preventScroll:true});drag=[ev.clientX,ev.clientY];c.setPointerCapture(ev.pointerId)};c.onpointermove=ev=>{if(drag){change((ev.clientX-drag[0])*.009,(ev.clientY-drag[1])*.009);drag=[ev.clientX,ev.clientY]}};c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>drag=null;c.addEventListener('wheel',ev=>{if(document.activeElement===c){ev.preventDefault();zoom(Math.exp(-ev.deltaY*.001))}},{passive:false});c.onkeydown=ev=>{const a={ArrowLeft:()=>change(-.2,0),ArrowRight:()=>change(.2,0),ArrowUp:()=>change(0,-.2),ArrowDown:()=>change(0,.2),'+':()=>zoom(1.12),'-':()=>zoom(.89)}[ev.key];if(a){ev.preventDefault();a()}};$$('[data-view]').forEach(b=>b.onclick=()=>({left:()=>change(-.3,0),right:()=>change(.3,0),in:()=>zoom(1.15),out:()=>zoom(.87),reset:()=>{yaw=.3;pitch=.1;z=1;draw()}}[b.dataset.view])());return()=>ro.disconnect();}
 let observer=null;function motion(){if(observer)observer.disconnect();if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;observer=new IntersectionObserver(items=>{for(const x of items){if(x.isIntersecting){x.target.classList.add('revealed');observer.unobserve(x.target);}}},{threshold:.10});for(const el of $$('.section .head-row,.problem-grid,.overview,.step-detail,.project-card,.process,.diagram,.research-band,.evidence-metrics,.skill-item,.publication,.milestones article',main)){el.classList.add('reveal');observer.observe(el);}}
 let cleanup=()=>{},polishCleanup=()=>{},specialCleanup=()=>{},mediaController=null,renderedPage=null,activeStep=null,routeFrame=0;
+let pageTransition=null;
 function route(){
 if(/^#(?:project|overview)\/sram-puf(?:\/|$)/.test(location.hash)){location.replace(location.hash.replace(/\/sram-puf(?=\/|$)/,'/sivrak'));return;}
 if(/^#(?:project|overview)\/acrom(?:\/|$)/.test(location.hash)){location.replace(location.hash.replace(/\/acrom(?=\/|$)/,'/vorlant'));return;}
@@ -107,13 +108,16 @@ if(!p&&['project','overview'].includes(parts[0])){location.replace('#work');retu
 const aliases={about:'home',mission:'home',company:'home',skills:'technology',achievements:'technology/security',research:'technology/security',venture:'home','venture/focus':'home','venture/direction':'home','venture/contact':'contact'};if(Object.hasOwn(aliases,hash)){location.replace('#'+aliases[hash]);return;}const page=p?p.id:parts[0]==='technology'?'technology':parts[0]==='platforms'?'platforms':hash==='founder'?'founder':hash==='capital'?'capital':'home',section=p?(parts[0]==='overview'?'overview':parts[2]==='project-exhibit'?'overview':parts[2]||'project-top'):page==='technology'?(['security','systems','connectivity','awareness'].includes(parts[1])?parts[1]:'technology'):hash;
 if(routeFrame)cancelAnimationFrame(routeFrame);
 const navItems=[['platforms','Platforms'],['technology','Technology'],['capital','Strategic Capital']];
-nav.innerHTML=navItems.map(([id,label])=>'<a href="#'+id+'" '+((p?id===(isPlatform(p.id)?'platforms':'technology'):hash===id||(page==='technology'&&id==='technology')||(hash==='work'&&id==='platforms'))?'aria-current="page"':'')+'>'+label+'</a>').join('');
+nav.innerHTML=navItems.map(([id,label])=>'<a href="#'+id+'" '+((p?id===(isPlatform(p.id)?'platforms':'technology'):hash===id||(page==='technology'&&id==='technology')||(hash==='work'&&id==='platforms'))?'aria-current="page"':'')+'>'+label+'</a>').join('')+'<button type="button" class="nav-index" data-open-index aria-label="Open site index" title="Site index (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Index</span></button>';
 nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');
 if(renderedPage!==page){
+const animateNavigation=Boolean(renderedPage)&&!document.documentElement.classList.contains('boot-pending')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+pageTransition?.cancel();pageTransition=null;
 cleanup();polishCleanup();specialCleanup();cleanup=()=>{};polishCleanup=()=>{};specialCleanup=()=>{};if(mediaController)mediaController.abort();mediaController=new AbortController();
 main.classList.toggle('product-page',Boolean(p));main.innerHTML=p?detail(p):page==='technology'?technologyPage():page==='platforms'?platformsPage():page==='founder'?founderPage():page==='capital'?capitalPage():home();renderedPage=page;document.title=(p?p.name+' — ':page==='technology'?'Technology — ':page==='platforms'?'Platforms — ':page==='founder'?'Founder’s note — ':page==='capital'?'Strategic Capital — ':'')+'ACROM Defense';
 const result=$('.evidence-section',main);if(result)result.id='results';
 activeStep=null;
+if(animateNavigation&&typeof main.animate==='function')pageTransition=main.animate([{opacity:.62},{opacity:1}],{duration:240,easing:'ease-out'});
 try{motion();}catch(err){console.warn('Optional reveal animation unavailable',err);}
 try{polishCleanup=window.PortfolioPolish?.mount(main)||(()=>{});}catch(err){console.warn('Optional page effects unavailable',err);}
 
@@ -129,4 +133,43 @@ ev.preventDefault();if(routeFrame){cancelAnimationFrame(routeFrame);routeFrame=0
 toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
 $('.skip').onclick=ev=>{ev.preventDefault();main.focus();main.scrollIntoView()};
 document.querySelector('.acrom-footer')?.addEventListener('click',ev=>{const top=ev.target.closest('[data-footer-top]'),sameHome=ev.target.closest('a[href="#home"]')&&(!location.hash||location.hash==='#home');if(top||sameHome){if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
+
+// The site index uses the existing catalog as its source of truth.
+function mountSiteIndex(){
+ const dialog=document.querySelector('#site-index'),field=dialog?.querySelector('input'),list=dialog?.querySelector('.site-index-results'),count=dialog?.querySelector('.site-index-count');
+ if(!dialog||!field||!list||!count||typeof dialog.showModal!=='function')return;
+ const entries=[...allCatalog.map(p=>({title:p.title,description:p.line,category:isPlatform(p.id)?'Platforms':'Technology',href:platformLink(p.id),keywords:[p.category,p.expansion,p.id==='sivrak'?'SRAM-PUF hardware identity cryptography':p.id==='vorlant'?'ACROM GPS GNSS navigation':''].filter(Boolean).join(' ')})),{title:'Strategic Capital',description:'Investor and strategic partner enquiries.',category:'Company',href:'#capital',keywords:'investment funding'},{title:'Founder’s note',description:'The direction of ACROM Defense.',category:'Company',href:'#founder',keywords:'founder leadership'},{title:'Open channel',description:'Business and technical enquiries.',category:'Company',href:'#contact',keywords:'contact email'},{title:'Home',description:'ACROM Defense.',category:'Company',href:'#home',keywords:'start'}];
+ let previousFocus=null,selected=0,filtered=[];
+ const normalize=value=>String(value).normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ function render(){
+  const terms=normalize(field.value).split(' ').filter(Boolean);
+  filtered=entries.filter(item=>{const hay=normalize([item.title,item.description,item.category,item.keywords].join(' '));return terms.every(term=>hay.includes(term));});
+  selected=filtered.length?0:-1;
+  list.replaceChildren();
+  for(const item of filtered){const a=document.createElement('a'),title=document.createElement('strong'),description=document.createElement('small'),category=document.createElement('span'),copy=document.createElement('span');a.href=item.href;a.className='site-index-item';title.textContent=item.title;description.textContent=item.description;category.textContent=item.category;category.className='site-index-category';copy.append(title,description);a.append(copy,category);list.append(a);}
+  count.textContent=filtered.length+' '+(filtered.length===1?'result':'results');
+  if(!filtered.length){const empty=document.createElement('p');empty.className='site-index-empty';empty.textContent='No matching entries. Try a product name or capability.';list.append(empty);}
+  updateSelection(false);
+ }
+ function updateSelection(scroll){Array.from(list.querySelectorAll('a')).forEach((a,i)=>{a.classList.toggle('index-selected',i===selected);if(i===selected&&scroll)a.scrollIntoView({block:'nearest'});});}
+ function open(){
+  if(dialog.open||document.documentElement.classList.contains('boot-pending')||document.querySelector('dialog[open]'))return;
+  previousFocus=document.activeElement;field.value='';render();dialog.showModal();field.focus();
+ }
+ function go(href){dialog.close();if(location.hash===href||(!location.hash&&href==='#home')){route();}else location.hash=href;}
+ document.addEventListener('click',ev=>{if(ev.target.closest('[data-open-index]')){ev.preventDefault();open();}});
+ document.addEventListener('keydown',ev=>{if((ev.ctrlKey||ev.metaKey)&&!ev.altKey&&ev.key.toLowerCase()==='k'&&!ev.repeat){if(!dialog.open&&(document.documentElement.classList.contains('boot-pending')||document.querySelector('dialog[open]')))return;ev.preventDefault();dialog.open?dialog.close():open();}});
+ field.addEventListener('input',render);
+ field.addEventListener('keydown',ev=>{
+  if((ev.key==='ArrowDown'||ev.key==='ArrowUp')&&filtered.length){ev.preventDefault();selected=(selected+(ev.key==='ArrowDown'?1:-1)+filtered.length)%filtered.length;updateSelection(true);}
+  if(ev.key==='Enter'&&selected>=0){ev.preventDefault();go(filtered[selected].href);}
+ });
+ list.addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();go(a.getAttribute('href'));});
+ dialog.querySelector('[data-close-index]').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close();}});
+ dialog.addEventListener('close',()=>{if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null;});
+}
+mountSiteIndex();
+document.querySelector('.header .brand')?.addEventListener('click',ev=>{if(!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&(!location.hash||location.hash==='#home')){ev.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
+
 window.addEventListener('hashchange',route);route();
