@@ -128,7 +128,7 @@ routeFrame=requestAnimationFrame(()=>{routeFrame=0;if(p&&/^subsystem-\d+$/.test(
 main.addEventListener('click',ev=>{
 const el=ev.target.closest('[data-scroll-section]');if(!el||!main.contains(el)||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
 const id=el.dataset.scrollSection;if(!document.getElementById(id))return;
-ev.preventDefault();if(routeFrame){cancelAnimationFrame(routeFrame);routeFrame=0;}scrollSection(id);
+ev.preventDefault();if(routeFrame){cancelAnimationFrame(routeFrame);routeFrame=0;}const href=el.getAttribute('href');if(href&&href.startsWith('#project/')&&href!==location.hash){history.replaceState(history.state,'',href);}scrollSection(id);
 });
 toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
 $('.skip').onclick=ev=>{ev.preventDefault();main.focus();main.scrollIntoView()};
@@ -198,6 +198,46 @@ function mountSiteIndex(){
  dialog.addEventListener('close',()=>{if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null;});
 }
 mountSiteIndex();
+
+/* Presentation and sharing controls. No telemetry, network or external dependencies. */
+function mountPresentation(){
+ const index=document.querySelector('#site-index'),bar=document.querySelector('#presentation-controls'),enter=index?.querySelector('[data-present]'),copy=index?.querySelector('[data-copy-page]'),status=index?.querySelector('[data-share-status]'),fallback=index?.querySelector('[data-share-fallback]');
+ if(!index||!bar||!enter||!copy||!status||!fallback)return;
+ const exit=bar.querySelector('[data-exit-present]'),full=bar.querySelector('[data-fullscreen]'),openIndex=bar.querySelector('[data-present-index]'),label=bar.querySelector('[data-present-title]');
+ let active=false,ownedFullscreen=false;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function update(){
+  enter.textContent=active?'Exit presentation':'Presentation mode';
+  enter.setAttribute('aria-pressed',String(active));
+  label.textContent=document.title.replace(/ — ACROM Defense$/,'');
+  full.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';
+  full.hidden=!document.fullscreenEnabled||typeof document.documentElement.requestFullscreen!=='function';
+ }
+ function setMode(next){
+  if(active===next)return;
+  active=next;
+  document.body.classList.toggle('presentation-mode',active);bar.hidden=!active;update();
+  if(!active&&ownedFullscreen&&document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});ownedFullscreen=false;}
+  if(active)main.focus({preventScroll:true});else document.querySelector('.header .brand')?.focus({preventScroll:true});
+ }
+ enter.addEventListener('click',()=>{const next=!active;index.close();setMode(next);});
+ exit.addEventListener('click',()=>setMode(false));
+ openIndex.addEventListener('click',()=>document.querySelector('[data-open-index]')?.click());
+ full.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();ownedFullscreen=false;}else{await document.documentElement.requestFullscreen();ownedFullscreen=true;}}catch{full.textContent='Fullscreen unavailable';}});
+ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)ownedFullscreen=false;update();});
+ window.addEventListener('hashchange',()=>requestAnimationFrame(update));
+ document.addEventListener('keydown',ev=>{if(active&&ev.key==='Escape'&&!document.querySelector('dialog[open]')&&!document.fullscreenElement&&!ev.defaultPrevented){ev.preventDefault();setMode(false);}});
+ index.addEventListener('close',()=>{status.textContent='';fallback.hidden=true;});
+ copy.addEventListener('click',async()=>{
+  const url=location.href;
+  fallback.hidden=true;
+  try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(url);if(index.open)status.textContent='Page link copied.';}
+  catch{if(index.open){fallback.value=url;fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Select and copy this address.';}}
+ });
+ // Keep navigation state and explicit page section links shareable.
+ update();
+}
+mountPresentation();
 document.querySelector('.header .brand')?.addEventListener('click',ev=>{if(!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&!ev.altKey&&(!location.hash||location.hash==='#home')){ev.preventDefault();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}});
 
 window.addEventListener('hashchange',route);route();
