@@ -106,7 +106,7 @@ const hash=location.hash.slice(1)||'home',parts=hash.split('/'),p=['project','ov
 if(!p&&['project','overview'].includes(parts[0])){location.replace('#work');return;}
 const aliases={about:'home',mission:'home',company:'home',skills:'technology',achievements:'technology/security',research:'technology/security',venture:'home','venture/focus':'home','venture/direction':'home','venture/contact':'contact'};if(Object.hasOwn(aliases,hash)){location.replace('#'+aliases[hash]);return;}const page=p?p.id:parts[0]==='technology'?'technology':parts[0]==='platforms'?'platforms':hash==='founder'?'founder':hash==='capital'?'capital':'home',section=p?(parts[0]==='overview'?'overview':parts[2]==='project-exhibit'?'overview':parts[2]||'project-top'):page==='technology'?(['security','systems','connectivity','awareness'].includes(parts[1])?parts[1]:'technology'):hash;
 if(routeFrame)cancelAnimationFrame(routeFrame);
-const navItems=[['platforms','Platforms'],['technology','Technology']];
+const navItems=[['platforms','Platforms'],['technology','Technology'],['capital','Strategic Capital']];
 nav.innerHTML=navItems.map(([id,label])=>'<a href="#'+id+'" '+((p?id===(isPlatform(p.id)?'platforms':'technology'):hash===id||(page==='technology'&&id==='technology')||(hash==='work'&&id==='platforms'))?'aria-current="page"':'')+'>'+label+'</a>').join('');
 nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');
 if(renderedPage!==page){
