@@ -922,3 +922,24 @@ body>footer.acrom-footer{display:block;position:relative;isolation:isolate;backg
 .xp-page [hidden]{display:none!important}
 @media(max-width:850px){.xp-controls{grid-template-columns:1fr 1fr}.xp-controls>div{grid-column:1/-1}.xp-directory{grid-template-columns:1fr}}
 @media(max-width:620px){.xp-heading,.xp-controls,.xp-grids,.xp-atlas,.xp-journal article{grid-template-columns:1fr;gap:18px}.xp-emblem{grid-row:1;width:100px}.xp-bits{max-width:300px}.xp-metrics{gap:9px}.xp-metrics span{font-size:12px}.xp-journal article strong{display:inline;margin-right:12px}}
+
+/* INFLUX — original information-flow illustration, scoped to its product page. */
+.influx-hero .terrain-product-copy h1{letter-spacing:.13em;font-weight:500}
+.influx-category{font-size:clamp(19px,2vw,29px);color:#f5f5f5;margin-block:12px}
+#content.product-page>.influx-concept,#content.product-page>.influx-applications{background:#101010;color:#f5f5f5;border:0;padding-block:clamp(36px,5vw,76px)}
+.influx-intro,.influx-figure,.influx-use-grid{max-width:1440px;margin-inline:auto}
+.influx-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(22px,5vw,80px);align-items:center;margin-bottom:30px}
+.influx-intro h2{font-size:clamp(30px,4vw,58px);line-height:1.15;letter-spacing:-.045em}
+.influx-intro p,.influx-use-grid p{font-size:clamp(16px,1.35vw,21px);line-height:1.6;color:#ccc}
+.influx-graphic{border:1px solid #444;background:#101010;overflow:hidden}
+.influx-graphic svg{display:block;width:100%;height:auto}
+.influx-figure figcaption,.influx-note{font-size:14px;line-height:1.5;color:#bdbdbd;margin-top:15px}
+.influx-pulse{animation:influx-breathe 3s ease-in-out 2}
+.influx-pulse:nth-child(2){animation-delay:.3s}.influx-pulse:nth-child(3){animation-delay:.6s}
+@keyframes influx-breathe{0%,100%{opacity:.8}50%{opacity:.25}}
+.influx-use-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 45px}
+.influx-use-grid article{padding-block:20px;border-top:1px solid #555}
+.influx-use-grid h3{font-size:clamp(22px,2.4vw,35px);margin-bottom:12px}
+.influx-applications .influx-note{max-width:1440px;margin-inline:auto}
+@media(max-width:720px){.influx-intro,.influx-use-grid{grid-template-columns:1fr}.influx-graphic{overflow-x:auto}.influx-graphic svg{min-width:520px}.influx-hero .terrain-product-copy h1{letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.influx-pulse{animation:none}}
