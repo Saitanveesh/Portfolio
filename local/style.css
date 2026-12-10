@@ -943,3 +943,11 @@ body>footer.acrom-footer{display:block;position:relative;isolation:isolate;backg
 .influx-applications .influx-note{max-width:1440px;margin-inline:auto}
 @media(max-width:720px){.influx-intro,.influx-use-grid{grid-template-columns:1fr}.influx-graphic{overflow-x:auto}.influx-graphic svg{min-width:520px}.influx-hero .terrain-product-copy h1{letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.influx-pulse{animation:none}}
+
+/* Product concept illustrations use the existing INFLUX visual language. */
+.concept-graphic svg{font-family:inherit}
+.concept-graphic:focus-visible{outline:1px solid #eee;outline-offset:4px}
+.concept-flow{animation:concept-trace 3.5s linear 2;opacity:.8}
+@keyframes concept-trace{from{stroke-dashoffset:195}to{stroke-dashoffset:0}}
+@media(max-width:720px){.concept-graphic svg{min-width:680px}.concept-graphic{scrollbar-width:thin;scrollbar-color:#777 #151515}}
+@media(prefers-reduced-motion:reduce){.concept-flow{animation:none;opacity:0}}
